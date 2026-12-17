@@ -5,3 +5,4 @@
 - `site/` … 動作確認用の画面。`site/index.html` をブラウザで開くと注文画面が見える
 - `.circleci/config.yml` … CircleCI への指示書
 - `configs/` … チュートリアルの各ステップで貼り替える config の見本
+# test
