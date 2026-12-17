@@ -24,7 +24,9 @@ jobs:
           #   ② circleci tests run … 一覧を4人に配り（--split-by=timings: 前回の所要時間で均等に）、
           #                          自分の担当分だけを --command で実行する
           #   ※ circleci tests run を使うと「失敗したテストだけ再実行」も使えるようになる
-          command: npx jest
+          command: |
+            circleci tests glob "tests/**/*.test.js" \
+              | circleci tests run --command="xargs npx jest --runInBand --" --verbose --split-by=timings
       - store_test_results:
           path: reports
 
