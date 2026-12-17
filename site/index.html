@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>カフェ Circle — オンライン注文</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>☕ カフェ Circle</h1>
+    <p class="sub">オンライン注文（お会計プログラムの動作確認用ページ）</p>
+
+    <section>
+      <h2>メニュー</h2>
+      <ul id="menu"></ul>
+    </section>
+
+    <section class="options">
+      <label><input type="radio" name="mode" value="eatin" checked> 店内（税10%）</label>
+      <label><input type="radio" name="mode" value="takeout"> テイクアウト（税8%）</label>
+      <label>クーポン
+        <select id="coupon">
+          <option value="">なし</option>
+          <option value="YEN100">YEN100（100円引き）</option>
+          <option value="OFF10">OFF10（10%オフ）</option>
+          <option value="OLD50">OLD50（期限切れ）</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="total">
+      <div>小計 <span id="subtotal">0</span> 円</div>
+      <div>税込 <span id="withTax">0</span> 円</div>
+      <div class="big">お支払い <span id="toPay">0</span> 円</div>
+      <div>貯まるポイント <span id="points">0</span> pt</div>
+    </section>
+  </main>
+
+  <!-- お会計プログラム本体（テストしているのと同じファイル） -->
+  <script src="../src/menu.js"></script>
+  <script src="../src/price.js"></script>
+  <script src="../src/tax.js"></script>
+  <script src="../src/coupon.js"></script>
+  <script src="../src/points.js"></script>
+  <!-- 画面の動き -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "cafe-checkout",
+  "version": "1.0.0",
+  "description": "カフェのお会計プログラム（CircleCI練習用）",
+  "private": true,
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "jest-junit": "^17.0.0"
+  }
+}

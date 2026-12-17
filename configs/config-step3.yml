@@ -1,0 +1,36 @@
+# ステップ3以降用: 検算係を4人にして、時間を見ながらテストを手分けする
+version: 2.1
+
+jobs:
+  test:
+    docker:
+      - image: cimg/node:lts
+    parallelism: 4 # ★ 同じジョブを4つ同時に動かす（検算係4人）
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - npm-v1-{{ checksum "package-lock.json" }}
+      - run:
+          name: 道具（Jest など）をインストール
+          command: npm ci
+      - save_cache:
+          key: npm-v1-{{ checksum "package-lock.json" }}
+          paths:
+            - ~/.npm
+      - run:
+          name: テストを手分けして実行
+          # ① circleci tests glob … テストファイルの一覧を作る
+          # ② circleci tests run … 一覧を4人に配り（--split-by=timings: 前回の所要時間で均等に）、
+          #                        自分の担当分だけを --command で実行する
+          #    ※ circleci tests run を使うと「失敗したテストだけ再実行」も使えるようになる
+          command: |
+            circleci tests glob "tests/**/*.test.js" \
+              | circleci tests run --command="xargs npx jest --runInBand --" --verbose --split-by=timings
+      - store_test_results:
+          path: reports
+
+workflows:
+  cafe-checkout:
+    jobs:
+      - test

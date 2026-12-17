@@ -1,0 +1,29 @@
+# ステップ2用: まずは「1人の検算係」で全部のテストを実行する
+version: 2.1
+
+jobs:
+  test:
+    docker:
+      - image: cimg/node:lts # Node.js が入った CircleCI 公式の実行環境
+    steps:
+      - checkout # GitHub からファイルを取ってくる
+      - restore_cache: # 前回ダウンロードした道具（Jest など）があれば再利用する
+          keys:
+            - npm-v1-{{ checksum "package-lock.json" }}
+      - run:
+          name: 道具（Jest など）をインストール
+          command: npm ci
+      - save_cache: # 次回のために道具を保存しておく
+          key: npm-v1-{{ checksum "package-lock.json" }}
+          paths:
+            - ~/.npm
+      - run:
+          name: テストを実行
+          command: npx jest
+      - store_test_results: # テスト結果（JUnit XML）を CircleCI に渡す → Tests タブに表示される
+          path: reports
+
+workflows:
+  cafe-checkout:
+    jobs:
+      - test

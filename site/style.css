@@ -1,0 +1,11 @@
+body { font-family: "Hiragino Sans", "Yu Gothic", sans-serif; background: #f6efe6; margin: 0; padding: 32px; color: #3b2a1e; }
+.card { max-width: 480px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 24px 28px; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+h1 { margin: 0; } .sub { color: #8a7563; margin-top: 4px; }
+h2 { font-size: 16px; border-bottom: 1px solid #eee; padding-bottom: 4px; }
+ul { list-style: none; padding: 0; }
+li { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; }
+button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #c9b8a6; background: #fff; cursor: pointer; }
+.qty { display: inline-block; width: 24px; text-align: center; }
+.options { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; }
+.total { background: #f6efe6; border-radius: 12px; padding: 12px 16px; line-height: 1.8; }
+.big { font-size: 22px; font-weight: bold; }
